@@ -5,31 +5,43 @@ using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
-
     public TMP_Text characterNameText;
     public TMP_Text dialogueText;
     public Image characterImage;
     public Button nextButton;
+    public GameObject dialoguePanel;
 
     public InputAction nextAction;
 
-    public DialogueLine[] dialogueLines;
+    public DialogueData dialogueData;
 
     private int currentLine;
+    private bool dialogueActive;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         currentLine = 0;
-        nextAction.Enable();
+        dialogueActive = false;
+
+        dialoguePanel.SetActive(false);
+
         nextButton.onClick.AddListener(NextLine);
+    }
+
+    public void BeginDialogue()
+    {
+        currentLine = 0;
+        dialogueActive = true;
+
+        dialoguePanel.SetActive(true);
+        nextAction.Enable();
+
         ShowLine();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (nextAction.triggered)
+        if (dialogueActive && nextAction.triggered)
         {
             NextLine();
         }
@@ -37,13 +49,13 @@ public class DialogueManager : MonoBehaviour
 
     private void ShowLine()
     {
-        if (currentLine >= dialogueLines.Length)
+        if (currentLine >= dialogueData.lines.Count)
         {
             EndDialogue();
             return;
         }
 
-        DialogueLine line = dialogueLines[currentLine];
+        DialogueLine line = dialogueData.lines[currentLine];
 
         characterNameText.text = line.characterName;
         dialogueText.text = line.text;
@@ -52,17 +64,28 @@ public class DialogueManager : MonoBehaviour
 
     private void NextLine()
     {
+        if (!dialogueActive)
+            return;
+
         currentLine++;
         ShowLine();
     }
 
     private void EndDialogue()
     {
+        dialogueActive = false;
+        nextAction.Disable();
+
         Debug.Log("Dialog dokončen.");
     }
 
     private void OnDisable()
     {
         nextAction.Disable();
+    }
+
+    private void OnDestroy()
+    {
+        nextButton.onClick.RemoveListener(NextLine);
     }
 }

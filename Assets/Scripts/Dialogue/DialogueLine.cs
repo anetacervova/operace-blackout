@@ -1,21 +1,11 @@
+using System;
 using UnityEngine;
 
-public class DialogueLine : MonoBehaviour
+[Serializable]
+public class DialogueLine
 {
-
     public string characterName;
+    [TextArea(2, 5)]
     public string text;
     public Sprite characterSprite;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

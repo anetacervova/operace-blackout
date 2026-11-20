@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.Audio;
 using UnityEngine.UI;
 
@@ -10,15 +9,18 @@ public class MainMenu : MonoBehaviour
     public Slider musicSlider;
     public Slider sfxSlider;
 
+    [SerializeField] private SceneLoader sceneLoader;
+
     private void Start()
     {
         LoadVolume();
         MusicManager.Instance.PlayMusic("MainMenu");
     }
+
     public void Play()
     {
-        SceneManager.LoadScene("Intro");
         MusicManager.Instance.PlayMusic("Intro");
+        sceneLoader.LoadScene("Intro");
     }
 
     public void Quit()
