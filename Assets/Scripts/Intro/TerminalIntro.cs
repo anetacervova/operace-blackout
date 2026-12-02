@@ -31,6 +31,8 @@ public class TerminalIntro : MonoBehaviour
 
     private IEnumerator Start()
     {
+        MusicManager.Instance.PlayMusic("Intro");
+
         terminalText.text = "";
 
         yield return new WaitForSeconds(startDelay);

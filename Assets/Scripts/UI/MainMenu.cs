@@ -19,7 +19,6 @@ public class MainMenu : MonoBehaviour
 
     public void Play()
     {
-        MusicManager.Instance.PlayMusic("Intro");
         sceneLoader.LoadScene("Intro");
     }
 
