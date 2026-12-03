@@ -6,12 +6,14 @@ using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
 {
+    [Header("UI")]
     [SerializeField] private TMP_Text characterNameText;
     [SerializeField] private TMP_Text dialogueText;
     [SerializeField] private Image characterImage;
     [SerializeField] private Button nextButton;
     [SerializeField] private GameObject dialoguePanel;
 
+    [Header("Ovládání")]
     [SerializeField] private InputAction nextAction;
 
     public event Action OnDialogueCompleted;
@@ -68,30 +70,39 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-    public void BeginDialogue(DialogueData data)
+    public bool BeginDialogue(DialogueData data)
     {
         if (!initialized)
         {
             Debug.LogError("DialogueManager: není inicializovaný (chybí UI reference v Inspectoru).", this);
-            return;
+            return false;
         }
 
         if (dialogueActive)
         {
             Debug.LogWarning("DialogueManager: dialog už běží, nový nelze spustit.", this);
-            return;
+            return false;
         }
 
         if (data == null)
         {
             Debug.LogError("DialogueManager: nebyla předána žádná data dialogu (null).", this);
-            return;
+            return false;
         }
 
         if (data.lines == null || data.lines.Count == 0)
         {
             Debug.LogError($"DialogueManager: dialog '{data.name}' neobsahuje žádné repliky.", this);
-            return;
+            return false;
+        }
+
+        for (int i = 0; i < data.lines.Count; i++)
+        {
+            if (data.lines[i] == null)
+            {
+                Debug.LogError($"DialogueManager: replika {i} v dialogu '{data.name}' je null.", this);
+                return false;
+            }
         }
 
         currentDialogue = data;
@@ -102,17 +113,11 @@ public class DialogueManager : MonoBehaviour
         nextAction.Enable();
 
         ShowLine();
+        return true;
     }
 
     private void ShowLine()
     {
-        if (currentDialogue == null)
-        {
-            Debug.LogError("DialogueManager: nejsou nastavena data dialogu.", this);
-            EndDialogue();
-            return;
-        }
-
         if (currentLine >= currentDialogue.lines.Count)
         {
             EndDialogue();

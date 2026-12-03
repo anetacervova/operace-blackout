@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 462262121}
   - component: {fileID: 462262122}
   m_Layer: 0
-  m_Name: IntroManager
+  m_Name: TerminalIntro
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -164,12 +164,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerminalIntro
   terminalText: {fileID: 595006336}
-  dialogueManager: {fileID: 469034889}
+  terminalImage: {fileID: 569584216}
   characterDelay: 0.05
   lineDelay: 3
   cursorBlinkInterval: 0.5
   startDelay: 1.5
-  terminalImage: {fileID: 569584216}
 --- !u!1 &469034888
 GameObject:
   m_ObjectHideFlags: 0
@@ -211,10 +210,33 @@ MonoBehaviour:
     m_Id: 8adda4af-c400-49e6-a605-afe66ab3013d
     m_Processors: 
     m_Interactions: 
-    m_SingletonActionBindings: []
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 02102828-dda2-4bf6-8733-97e23e678add
+      m_Path: <Keyboard>/rightArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Next
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 9c8fc0e3-c006-42bf-8844-cd36933ffb0a
+      m_Path: <Keyboard>/enter
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Next
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 227479bc-10b6-46b3-8635-730e91782498
+      m_Path: <Keyboard>/upArrow
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Next
+      m_Flags: 0
     m_Flags: 0
     m_Priority: 0
-  dialogueData: {fileID: 11400000, guid: 7664dbf9c91d0314bb49bae425abd0a8, type: 2}
 --- !u!4 &469034890
 Transform:
   m_ObjectHideFlags: 0
@@ -1294,6 +1316,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1198070644}
   m_CullTransparentMesh: 1
+--- !u!1 &1226658496
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1226658498}
+  - component: {fileID: 1226658497}
+  m_Layer: 0
+  m_Name: IntroController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1226658497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226658496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1f582ef0eea0c74f9f8c69340d7854a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IntroController
+  terminal: {fileID: 462262122}
+  dialogueManager: {fileID: 469034889}
+  introDialogue: {fileID: 11400000, guid: 7664dbf9c91d0314bb49bae425abd0a8, type: 2}
+  introMusicName: Intro
+--- !u!4 &1226658498
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226658496}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 639.1374, y: 371.8283, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1837822407
 GameObject:
   m_ObjectHideFlags: 0
@@ -1520,3 +1590,4 @@ SceneRoots:
   - {fileID: 596578852}
   - {fileID: 1837822410}
   - {fileID: 469034890}
+  - {fileID: 1226658498}

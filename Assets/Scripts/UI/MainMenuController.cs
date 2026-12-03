@@ -9,8 +9,6 @@ public class MainMenuController : MonoBehaviour
     public Slider musicSlider;
     public Slider sfxSlider;
 
-    [SerializeField] private SceneLoader sceneLoader;
-
     private void Start()
     {
         LoadVolume();
@@ -19,7 +17,13 @@ public class MainMenuController : MonoBehaviour
 
     public void Play()
     {
-        sceneLoader.LoadScene("Intro");
+        if (GameFlowManager.Instance == null)
+        {
+            Debug.LogError("MainMenuController: GameFlowManager neexistuje.", this);
+            return;
+        }
+
+        GameFlowManager.Instance.StartNewGame();
     }
 
     public void Quit()

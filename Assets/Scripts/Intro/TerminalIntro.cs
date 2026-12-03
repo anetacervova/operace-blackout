@@ -1,17 +1,19 @@
+using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
-using System.Collections;
 
 public class TerminalIntro : MonoBehaviour
 {
     [SerializeField] private TMP_Text terminalText;
-    [SerializeField] private DialogueManager dialogueManager;
+    [SerializeField] private GameObject terminalImage;
 
     [SerializeField] private float characterDelay = 0.04f;
     [SerializeField] private float lineDelay = 2f;
     [SerializeField] private float cursorBlinkInterval = 0.5f;
     [SerializeField] private float startDelay = 1f;
-    [SerializeField] private GameObject terminalImage;
+
+    public event Action OnTerminalCompleted;
 
     private readonly string[] lines =
     {
@@ -27,12 +29,56 @@ public class TerminalIntro : MonoBehaviour
 
     private string displayedText = "";
     private bool cursorVisible = true;
+    private bool initialized;
+    private bool isPlaying;
     private Coroutine cursorCoroutine;
 
-    private IEnumerator Start()
+    private void Awake()
     {
-        MusicManager.Instance.PlayMusic("Intro");
+        if (terminalText == null || terminalImage == null)
+        {
+            Debug.LogError("TerminalIntro: Chybí reference v Inspectoru.", this);
+            enabled = false;
+            return;
+        }
 
+        initialized = true;
+        terminalText.text = "";
+    }
+
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+        cursorCoroutine = null;
+        isPlaying = false;
+        cursorVisible = true;
+    }
+
+    public void Play()
+    {
+        if (!initialized)
+        {
+            Debug.LogError("TerminalIntro: není inicializovaný (chybí reference v Inspectoru).", this);
+            return;
+        }
+
+        if (isPlaying)
+        {
+            Debug.LogWarning("TerminalIntro: animace už běží.", this);
+            return;
+        }
+
+        StartCoroutine(PlayRoutine());
+    }
+
+    private IEnumerator PlayRoutine()
+    {
+        isPlaying = true;
+
+        displayedText = "";
+        cursorVisible = true;
+        terminalImage.SetActive(true);
+        terminalText.gameObject.SetActive(true);
         terminalText.text = "";
 
         yield return new WaitForSeconds(startDelay);
@@ -45,7 +91,11 @@ public class TerminalIntro : MonoBehaviour
             yield return new WaitForSeconds(lineDelay);
         }
 
-        StopCoroutine(cursorCoroutine);
+        if (cursorCoroutine != null)
+        {
+            StopCoroutine(cursorCoroutine);
+            cursorCoroutine = null;
+        }
 
         cursorVisible = false;
         UpdateDisplay();
@@ -53,7 +103,8 @@ public class TerminalIntro : MonoBehaviour
         terminalImage.SetActive(false);
         terminalText.gameObject.SetActive(false);
 
-        dialogueManager.BeginDialogue();
+        isPlaying = false;
+        OnTerminalCompleted?.Invoke();
     }
 
     private IEnumerator TypeLine(string line)
