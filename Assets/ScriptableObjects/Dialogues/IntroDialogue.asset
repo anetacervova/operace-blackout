@@ -15,13 +15,19 @@ MonoBehaviour:
   lines:
   - characterName: J.I.S.K.R.A.
     text: "Varov\xE1n\xED! P\xED\u0161e se rok 2050. Zemi pr\xE1v\u011B zas\xE1hla masivn\xED sol\xE1rn\xED bou\u0159e \u0159\xE1du X. Celosv\u011Btov\xE1 elektrick\xE1 s\xED\u0165 zkolabovala."
-    characterSprite: {fileID: 8884508768235032108, guid: ba84665ce7711da449cb56c30c82a3ea, type: 3}
+    characterSprite: {fileID: 21300000, guid: ba84665ce7711da449cb56c30c82a3ea, type: 3}
   - characterName: J.I.S.K.R.A.
-    text: "Ve\u0161ker\xE9 informace o tom, co je to elekt\u0159ina a jak funguje, byly nen\xE1vratn\u011B vymaz\xE1ny. V\u0161echno se zastavilo. Lid\xE9 venku se pr\xE1v\u011B sna\u017E\xED nab\xEDt mobily t\u0159en\xEDm o svetry. Je to katastrofa."
-    characterSprite: {fileID: 8884508768235032108, guid: ba84665ce7711da449cb56c30c82a3ea, type: 3}
+    text: "Ve\u0161ker\xE9 informace o tom, co je to elekt\u0159ina a jak funguje, byly nen\xE1vratn\u011B vymaz\xE1ny. V\u0161echno se zastavilo. Lid\xE9 venku se pr\xE1v\u011B sna\u017E\xED nab\xEDt mobily t\u0159en\xEDm o svetry. Je to katastrofa!"
+    characterSprite: {fileID: 21300000, guid: ba84665ce7711da449cb56c30c82a3ea, type: 3}
   - characterName: J.I.S.K.R.A.
-    text: "Aktivuji protokol BLACKOUT. Hled\xE1m dostupn\xE9ho \u010Casov\xE9ho agenta... Subjekt nalezen p\u0159ed monitorem. Tep: norm\xE1ln\xED. Znalosti fyziky: ...rad\u011Bji nebudu komentovat."
-    characterSprite: {fileID: 8884508768235032108, guid: ba84665ce7711da449cb56c30c82a3ea, type: 3}
+    text: "Aktivuji protokol BLACKOUT. Hled\xE1m dostupn\xE9ho \u010Casov\xE9ho agenta... Subjekt nalezen p\u0159ed monitorem. Tep: norm\xE1ln\xED. Znalosti fyziky: ...rad\u011Bji nebudu komentovat.."
+    characterSprite: {fileID: 21300000, guid: ba84665ce7711da449cb56c30c82a3ea, type: 3}
   - characterName: J.I.S.K.R.A.
-    text: "Agente, jsi na\u0161e jedin\xE1 nad\u011Bje. Po\u0161lu t\u011B zp\u011Bt v \u010Dase ke kl\xED\u010Dov\xFDm objev\u016Fm elekt\u0159iny. Tv\xFDm \xFAkolem je naj\xEDt v\u011Bdce, pochopit, co vlastn\u011B objevili, a p\u0159in\xE9st ta data zp\u011Bt do budoucnosti d\u0159\xEDv, ne\u017E mi dojde z\xE1lo\u017En\xED baterie."
-    characterSprite: {fileID: 8884508768235032108, guid: ba84665ce7711da449cb56c30c82a3ea, type: 3}
+    text: "Agente, jsi na\u0161e jedin\xE1 nad\u011Bje! Po\u0161lu t\u011B zp\u011Bt v \u010Dase ke kl\xED\u010Dov\xFDm objev\u016Fm elekt\u0159iny. Tv\xFDm \xFAkolem je naj\xEDt v\u011Bdce, pochopit, co vlastn\u011B objevili, a p\u0159in\xE9st ta data zp\u011Bt do budoucnosti d\u0159\xEDv, ne\u017E mi dojde z\xE1lo\u017En\xED baterie."
+    characterSprite: {fileID: 21300000, guid: ba84665ce7711da449cb56c30c82a3ea, type: 3}
+  - characterName: J.I.S.K.R.A.
+    text: "P\u0159ipraven?"
+    characterSprite: {fileID: 21300000, guid: ba84665ce7711da449cb56c30c82a3ea, type: 3}
+  - characterName: J.I.S.K.R.A.
+    text: "Prvn\xED zast\xE1vka - starov\u011Bk\xE9 \u0158ecko!"
+    characterSprite: {fileID: 21300000, guid: ba84665ce7711da449cb56c30c82a3ea, type: 3}

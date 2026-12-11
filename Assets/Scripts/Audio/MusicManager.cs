@@ -1,5 +1,6 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.Audio;
 
 public class MusicManager : MonoBehaviour
 {
@@ -47,5 +48,13 @@ public class MusicManager : MonoBehaviour
             musicSource.volume = Mathf.Lerp(0, 1f, percent);
             yield return null;
         }
+    }
+
+    public void StopMusic()
+    {
+        if (musicSource == null)
+            return;
+
+        musicSource.Stop();
     }
 }

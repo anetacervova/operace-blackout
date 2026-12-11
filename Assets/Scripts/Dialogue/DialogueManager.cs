@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,77 +17,94 @@ public class DialogueManager : MonoBehaviour
     [Header("Ovládání")]
     [SerializeField] private InputAction nextAction;
 
+    [Header("Vypisování textu")]
+    [SerializeField] private float characterDelay = 0.03f;
+
     public event Action OnDialogueCompleted;
 
     private DialogueData currentDialogue;
     private int currentLine;
-    private bool dialogueActive;
-    private bool initialized;
+    private bool isTyping;
+    private Coroutine typingCoroutine;
 
-    public bool IsDialogueActive => dialogueActive;
+    public bool IsDialogueActive => currentDialogue != null;
 
     private void Awake()
     {
-        if (characterNameText == null ||
-            dialogueText == null ||
-            characterImage == null ||
-            nextButton == null ||
-            dialoguePanel == null)
+        if (!AreReferencesAssigned())
         {
             Debug.LogError("DialogueManager: Některé UI reference nejsou přiřazené v Inspectoru.", this);
             enabled = false;
             return;
         }
 
-        initialized = true;
         dialoguePanel.SetActive(false);
+        characterImage.gameObject.SetActive(false);
     }
 
     private void OnEnable()
     {
-        if (!initialized) return;
-
         nextButton.onClick.AddListener(NextLine);
+        nextAction.performed += OnNextActionPerformed;
     }
 
     private void OnDisable()
     {
-        nextAction.Disable();
-        dialogueActive = false;
-        currentDialogue = null;
-
         if (nextButton != null)
             nextButton.onClick.RemoveListener(NextLine);
+
+        nextAction.performed -= OnNextActionPerformed;
+
+        StopTyping();
+        nextAction.Disable();
+        currentDialogue = null;
 
         if (dialoguePanel != null)
             dialoguePanel.SetActive(false);
     }
 
-    private void Update()
-    {
-        if (dialogueActive && nextAction.triggered)
-        {
-            NextLine();
-        }
-    }
-
     public bool BeginDialogue(DialogueData data)
     {
-        if (!initialized)
+        if (!enabled)
         {
-            Debug.LogError("DialogueManager: není inicializovaný (chybí UI reference v Inspectoru).", this);
+            Debug.LogError("DialogueManager: není inicializovaný nebo je vypnutý.", this);
             return false;
         }
 
-        if (dialogueActive)
+        if (IsDialogueActive)
         {
             Debug.LogWarning("DialogueManager: dialog už běží, nový nelze spustit.", this);
             return false;
         }
 
+        if (!IsDialogueValid(data))
+            return false;
+
+        currentDialogue = data;
+        currentLine = 0;
+
+        dialoguePanel.SetActive(true);
+        characterImage.gameObject.SetActive(true);
+        nextAction.Enable();
+        ShowLine();
+
+        return true;
+    }
+
+    private bool AreReferencesAssigned()
+    {
+        return characterNameText != null
+            && dialogueText != null
+            && characterImage != null
+            && nextButton != null
+            && dialoguePanel != null;
+    }
+
+    private bool IsDialogueValid(DialogueData data)
+    {
         if (data == null)
         {
-            Debug.LogError("DialogueManager: nebyla předána žádná data dialogu (null).", this);
+            Debug.LogError("DialogueManager: nebyla předána žádná data dialogu.", this);
             return false;
         }
 
@@ -96,66 +114,100 @@ public class DialogueManager : MonoBehaviour
             return false;
         }
 
-        for (int i = 0; i < data.lines.Count; i++)
+        if (data.lines.Contains(null))
         {
-            if (data.lines[i] == null)
-            {
-                Debug.LogError($"DialogueManager: replika {i} v dialogu '{data.name}' je null.", this);
-                return false;
-            }
+            Debug.LogError($"DialogueManager: dialog '{data.name}' obsahuje prázdnou repliku.", this);
+            return false;
         }
 
-        currentDialogue = data;
-        currentLine = 0;
-        dialogueActive = true;
-
-        dialoguePanel.SetActive(true);
-        nextAction.Enable();
-
-        ShowLine();
         return true;
+    }
+
+    private void OnNextActionPerformed(InputAction.CallbackContext context)
+    {
+        NextLine();
     }
 
     private void ShowLine()
     {
-        if (currentLine >= currentDialogue.lines.Count)
-        {
-            EndDialogue();
-            return;
-        }
+        StopTyping();
 
         DialogueLine line = currentDialogue.lines[currentLine];
 
-        if (line == null)
+        characterNameText.text = line.characterName;
+        characterImage.sprite = line.characterSprite;
+
+        dialogueText.text = line.text;
+        dialogueText.ForceMeshUpdate();
+        dialogueText.maxVisibleCharacters = 0;
+
+        typingCoroutine = StartCoroutine(TypeLine());
+    }
+
+    private IEnumerator TypeLine()
+    {
+        isTyping = true;
+
+        int totalCharacters = dialogueText.textInfo.characterCount;
+
+        if (characterDelay > 0f)
         {
-            Debug.LogError(
-                $"DialogueManager: replika {currentLine} v dialogu '{currentDialogue.name}' je null. Dialog se ukončí.",
-                this);
-            EndDialogue();
-            return;
+            WaitForSeconds wait = new WaitForSeconds(characterDelay);
+
+            for (int i = 1; i <= totalCharacters; i++)
+            {
+                dialogueText.maxVisibleCharacters = i;
+                yield return wait;
+            }
         }
 
-        characterNameText.text = line.characterName;
-        dialogueText.text = line.text;
-        characterImage.sprite = line.characterSprite;
+        dialogueText.maxVisibleCharacters = totalCharacters;
+        isTyping = false;
+        typingCoroutine = null;
     }
 
     private void NextLine()
     {
-        if (!dialogueActive)
+        if (!IsDialogueActive)
             return;
 
+        if (isTyping)
+        {
+            StopTyping();
+            dialogueText.maxVisibleCharacters = dialogueText.textInfo.characterCount;
+            return;
+        }
+
         currentLine++;
-        ShowLine();
+
+        if (currentLine >= currentDialogue.lines.Count)
+            EndDialogue();
+        else
+            ShowLine();
+    }
+
+    private void StopTyping()
+    {
+        if (typingCoroutine != null)
+            StopCoroutine(typingCoroutine);
+
+        typingCoroutine = null;
+        isTyping = false;
     }
 
     private void EndDialogue()
     {
-        dialogueActive = false;
-        currentDialogue = null;
+        StopTyping();
         nextAction.Disable();
-        dialoguePanel.SetActive(false);
+
+        currentDialogue = null;
 
         OnDialogueCompleted?.Invoke();
+    }
+
+    public void HideDialogueUI()
+    {
+        dialoguePanel.SetActive(false);
+        characterImage.gameObject.SetActive(false);
     }
 }

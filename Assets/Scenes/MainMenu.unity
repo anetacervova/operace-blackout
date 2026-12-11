@@ -1350,17 +1350,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1126254061 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6287939912241493488, guid: bae4a8833e14a944fbd3e9c0936c9544, type: 3}
-  m_PrefabInstance: {fileID: 1011644799}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba243f4b21734b9478adda4be6100560, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!1 &1205380181
 GameObject:
   m_ObjectHideFlags: 0
@@ -1621,7 +1610,6 @@ MonoBehaviour:
   audioMixer: {fileID: 24100000, guid: 89d2bb58943c96c46bbb6403c2759498, type: 2}
   musicSlider: {fileID: 442222356}
   sfxSlider: {fileID: 2100550444}
-  sceneLoader: {fileID: 1126254061}
 --- !u!1 &1364052605
 GameObject:
   m_ObjectHideFlags: 0
@@ -2053,6 +2041,15 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 7b69a8e69a4f78342aa9ab9c3aefc233, type: 3}
     - {fileID: 8300000, guid: 7412822c6baa7a8459f29cc507d45842, type: 3}
+  - groupID: TerminalCollapse
+    clips:
+    - {fileID: 8300000, guid: 35c094297848e194ba86f684534775c1, type: 3}
+  - groupID: PortalOpen
+    clips:
+    - {fileID: 8300000, guid: 167ba1d53573da84ca11ebcc10ff6f6c, type: 3}
+  - groupID: PortalClose
+    clips:
+    - {fileID: 8300000, guid: 27fc99a184747bd4aaea079afd1026ec, type: 3}
 --- !u!4 &1564167139
 Transform:
   m_ObjectHideFlags: 0

@@ -14,5 +14,23 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Mission01.unity
     guid: a2f7b096c37e14449a81015e861feee9
+  - enabled: 1
+    path: Assets/Scenes/Mission02.unity
+    guid: 143f8c936883a7349a27b6dbc4f5f1a9
+  - enabled: 1
+    path: Assets/Scenes/Mission03.unity
+    guid: 5b6d27f0882f34145a2ba8ac49d8e475
+  - enabled: 1
+    path: Assets/Scenes/Mission04.unity
+    guid: e1c3ca218357f744c9b8a58ae3430cf1
+  - enabled: 1
+    path: Assets/Scenes/Mission05.unity
+    guid: 47f61c9cec8e6744fb4fb4e8f9bb7362
+  - enabled: 1
+    path: Assets/Scenes/Mission06.unity
+    guid: a31f034c7f21e214c832479ea1d7f884
+  - enabled: 1
+    path: Assets/Scenes/Outro.unity
+    guid: 2959b6eb4eaeb184ba19f963f937a96d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

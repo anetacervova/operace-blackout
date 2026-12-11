@@ -16,34 +16,32 @@ public class IntroController : MonoBehaviour
     private void OnEnable()
     {
         if (terminal != null)
+        {
             terminal.OnTerminalCompleted += HandleTerminalCompleted;
-
-        if (dialogueManager != null)
-            dialogueManager.OnDialogueCompleted += HandleDialogueCompleted;
+            terminal.OnIntroSequenceCompleted += HandleIntroSequenceCompleted;
+        }
     }
 
     private void OnDisable()
     {
         if (terminal != null)
+        {
             terminal.OnTerminalCompleted -= HandleTerminalCompleted;
-
-        if (dialogueManager != null)
-            dialogueManager.OnDialogueCompleted -= HandleDialogueCompleted;
+            terminal.OnIntroSequenceCompleted -= HandleIntroSequenceCompleted;
+        }
     }
 
     private void Start()
     {
         if (terminal == null || dialogueManager == null || introDialogue == null)
         {
-            Debug.LogError("IntroController: chybí reference v Inspectoru (terminal, dialogueManager nebo introDialogue).", this);
+            Debug.LogError("IntroController: Chybí reference v Inspectoru.", this);
             enabled = false;
             return;
         }
 
         if (MusicManager.Instance != null)
             MusicManager.Instance.PlayMusic(introMusicName);
-        else
-            Debug.LogWarning("IntroController: MusicManager neexistuje, hudba se nespustí.", this);
 
         terminal.Play();
     }
@@ -55,23 +53,20 @@ public class IntroController : MonoBehaviour
         if (!dialogueManager.BeginDialogue(introDialogue))
         {
             dialogueStarted = false;
-            Debug.LogError("IntroController: úvodní dialog se nepodařilo spustit, intro se nedokončí.", this);
+            Debug.LogError("IntroController: Dialog se nepodařilo spustit.");
         }
     }
 
-    private void HandleDialogueCompleted()
+    private void HandleIntroSequenceCompleted()
     {
         if (!dialogueStarted || introCompleted)
             return;
 
         introCompleted = true;
 
-        if (GameFlowManager.Instance == null)
-        {
-            Debug.LogError("IntroController: GameFlowManager neexistuje. Hru je potřeba spustit od scény MainMenu.", this);
-            return;
-        }
-
-        GameFlowManager.Instance.OnIntroCompleted();
+        if (GameFlowManager.Instance != null)
+            GameFlowManager.Instance.OnIntroCompleted();
+        else
+            Debug.LogError("IntroController: GameFlowManager neexistuje.");
     }
 }
